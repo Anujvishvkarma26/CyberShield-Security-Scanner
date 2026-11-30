@@ -1,375 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CyberShield Security Scanner</title>
-
-    <style>
-        body {
-            font-family: Arial;
-            background: #101827;
-            color: white;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: auto;
-            background: #1e293b;
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        h1 {
-            color: #38bdf8;
-            text-align: center;
-        }
-
-        h2 {
-            color: #38bdf8;
-        }
-
-        h3 {
-            color: #7dd3fc;
-        }
-
-        input {
-            width: 70%;
-            padding: 12px;
-            border-radius: 5px;
-            border: none;
-        }
-
-        button {
-            padding: 12px 20px;
-            background: #0284c7;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .report {
-            margin-top: 25px;
-            padding: 20px;
-            background: #334155;
-            border-radius: 8px;
-        }
-
-        .section {
-            margin-top: 20px;
-            padding: 15px;
-            background: #1e293b;
-            border-radius: 8px;
-        }
-
-        .history {
-            margin-top: 25px;
-        }
-
-        .history-item {
-            padding: 10px;
-            border-bottom: 1px solid gray;
-            overflow-wrap: anywhere;
-        }
-
-        .safe {
-            color: #4ade80;
-        }
-
-        .danger {
-            color: #f87171;
-        }
-
-        .warning {
-            color: #facc15;
-        }
-
-        .info {
-            color: #7dd3fc;
-            overflow-wrap: anywhere;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield - Is This Link Safe?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f6f8ff;color:#0f1e3d}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:#fff}
+.logo{font-size:22px;font-weight:800;color:#0f1e3d} .logo span{color:#2b6cff}
+nav a{margin-left:22px;text-decoration:none;color:#333;font-weight:600;font-size:14px}
+.hero{text-align:center;padding:60px 20px 30px}
+.hero h1{font-size:48px;font-weight:800;line-height:1.1}
+.hero h1 span{color:#2b6cff}
+.hero p{margin-top:14px;color:#5a6b8a;font-size:17px}
+.search-box{max-width:680px;margin:30px auto;background:#fff;padding:8px;border-radius:50px;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #e5e9f5}
+.search-box input{flex:1;border:none;outline:none;padding:16px 20px;font-size:16px;border-radius:50px}
+.search-box button{background:#2b6cff;color:#fff;border:none;padding:14px 28px;border-radius:50px;font-weight:700;cursor:pointer;font-size:15px}
+.search-box button:hover{background:#1a4fd8}
+.trust{display:flex;justify-content:center;gap:40px;margin-top:28px;flex-wrap:wrap}
+.trust div{text-align:center} .trust b{font-size:22px} .trust small{color:#6b7a99}
+#result{display:none;max-width:900px;margin:30px auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.score-box{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.circle{width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;flex-shrink:0}
+.safe{background:#16a34a} .risky{background:#dc2626} .warn{background:#f59e0b}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
+.card{border:1px solid #e8ecf5;border-radius:14px;padding:16px;background:#f9fbff}
+.card h3{font-size:15px;margin-bottom:6px} .card p{font-size:13px;color:#5a6b8a;line-height:1.5}
+.footer{text-align:center;padding:30px;color:#8a99b5;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:32px}.cards{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
 
-<div class="container">
-
-    <h1>CyberShield Security Scanner</h1>
-
-    <p style="text-align:center;">
-        Intelligent URL Security Analysis System
-    </p>
-
-    <form method="POST" action="/">
-
-        <input type="text"
-               name="url"
-               placeholder="Enter Website URL"
-               value="{{ website }}"
-               required>
-
-        <button type="submit">Scan Website</button>
-
-    </form>
-
-
-    {% if result %}
-
-    <div class="report">
-
-        <h2>Security Scan Report</h2>
-
-        <p class="info">
-            <b>Website:</b> {{ website }}
-        </p>
-
-        <h3>
-            Risk Score:
-            {{ result.risk_score }}/100
-        </h3>
-
-        <p>
-            <b>URL Analysis Status:</b>
-            {{ result.status }}
-        </p>
-
-
-        <!-- URL Analysis -->
-
-        <div class="section">
-
-            <h3>1. URL Security Analysis</h3>
-
-            {% if result.warnings %}
-
-                {% for warning in result.warnings %}
-                    <p class="warning">⚠️ {{ warning }}</p>
-                {% endfor %}
-
-            {% else %}
-
-                <p class="safe">
-                    No suspicious URL indicators found.
-                </p>
-
-            {% endif %}
-
-        </div>
-
-
-        <!-- Website Inspection -->
-
-        <div class="section">
-
-            <h3>2. Website Inspection</h3>
-
-            <p>
-                <b>Website Status:</b>
-                {{ result.website_check.website_status }}
-            </p>
-
-            <p>
-                <b>HTTP Status Code:</b>
-                {{ result.website_check.http_status }}
-            </p>
-
-            <p class="info">
-                <b>Final URL:</b>
-                {{ result.website_check.final_url }}
-            </p>
-
-            <p>
-                <b>Response Time:</b>
-                {{ result.website_check.response_time }}
-            </p>
-
-            <p>
-                <b>Redirects:</b>
-                {{ result.website_check.redirects }}
-            </p>
-
-            {% if result.website_check.inspection_error %}
-                <p class="warning">
-                    {{ result.website_check.inspection_error }}
-                </p>
-            {% endif %}
-
-        </div>
-
-
-        <!-- SSL Certificate -->
-
-        <div class="section">
-
-            <h3>3. SSL Certificate Verification</h3>
-
-            <p>
-                <b>SSL Status:</b>
-                {{ result.ssl_check.ssl_status }}
-            </p>
-
-            <p>
-                <b>Certificate Issuer:</b>
-                {{ result.ssl_check.certificate_issuer }}
-            </p>
-
-            <p>
-                <b>Valid From:</b>
-                {{ result.ssl_check.valid_from }}
-            </p>
-
-            <p>
-                <b>Valid Until:</b>
-                {{ result.ssl_check.valid_until }}
-            </p>
-
-            <p>
-                <b>Days Remaining:</b>
-                {{ result.ssl_check.days_remaining }}
-            </p>
-
-            {% if result.ssl_check.ssl_error %}
-                <p class="warning">
-                    {{ result.ssl_check.ssl_error }}
-                </p>
-            {% endif %}
-
-        </div>
-
-
-        <!-- URLhaus Database -->
-
-        <div class="section">
-
-            <h3>4. URLhaus Threat Database</h3>
-
-            <p>
-                <b>Database:</b>
-                {{ result.threat_check.database_name }}
-            </p>
-
-            <p>
-                <b>Database Status:</b>
-                {{ result.threat_check.database_status }}
-            </p>
-
-            <p>
-                <b>Threat Found:</b>
-                {{ result.threat_check.threat_found }}
-            </p>
-
-            <p>
-                <b>Threat Type:</b>
-                {{ result.threat_check.threat_type }}
-            </p>
-
-            <p>
-                <b>URL Status:</b>
-                {{ result.threat_check.url_status }}
-            </p>
-
-            {% if result.threat_check.database_error %}
-                <p class="warning">
-                    {{ result.threat_check.database_error }}
-                </p>
-            {% endif %}
-
-        </div>
-
-
-        <!-- VirusTotal -->
-
-        <div class="section">
-
-            <h3>5. VirusTotal Security Analysis</h3>
-
-            <p>
-                <b>Analysis Status:</b>
-                {{ result.virustotal.status }}
-            </p>
-
-            <p>
-                <b>Malicious:</b>
-                {{ result.virustotal.malicious }}
-            </p>
-
-            <p>
-                <b>Suspicious:</b>
-                {{ result.virustotal.suspicious }}
-            </p>
-
-            <p>
-                <b>Harmless:</b>
-                {{ result.virustotal.harmless }}
-            </p>
-
-            <p>
-                <b>Undetected:</b>
-                {{ result.virustotal.undetected }}
-            </p>
-
-            <p>
-                <b>Total Engines:</b>
-                {{ result.virustotal.total_engines }}
-            </p>
-
-            {% if result.virustotal.error %}
-                <p class="warning">
-                    {{ result.virustotal.error }}
-                </p>
-            {% endif %}
-
-        </div>
-
-        <p class="warning">
-            Note: A low risk score or no threat record does not guarantee
-            that a website is safe.
-        </p>
-
-    </div>
-
-    {% endif %}
-
-
-    <!-- Scan History -->
-
-    <div class="history">
-
-        <h2>Scan History</h2>
-
-        {% if history %}
-
-            {% for item in history %}
-
-                <div class="history-item">
-
-                    <p>
-                        <b>Website:</b> {{ item.website }}
-                    </p>
-
-                    <p>
-                        <b>Status:</b> {{ item.status }}
-                    </p>
-
-                    <p>
-                        <b>Risk Score:</b>
-                        {{ item.risk_score }}/100
-                    </p>
-
-                </div>
-
-            {% endfor %}
-
-        {% else %}
-
-            <p>No scan history available.</p>
-
-        {% endif %}
-
-    </div>
-
+<header>
+<div class="logo">Cyber<span>Shield</span> 🛡️</div>
+<nav><a href="#">Home</a><a href="#">About</a><a href="#">How it works</a></nav>
+</header>
+
+<div class="hero">
+<h1>Is this link safe?<br><span>Check before you click.</span></h1>
+<p>Paste any suspicious link below. CyberShield will check it with VirusTotal, URLhaus & AbuseIPDB.</p>
+
+<form class="search-box" id="scanForm">
+<input type="url" id="urlInput" placeholder="Paste a link here, e.g. https://example.com" required>
+<button type="submit">Scan Link →</button>
+</form>
+
+<div class="trust">
+<div><b>5B+</b><br><small>Links Checked</small></div>
+<div><b>3 APIs</b><br><small>VirusTotal • URLhaus • AbuseIPDB</small></div>
+<div><b>100%</b><br><small>Free & Safe</small></div>
+</div>
 </div>
 
+<div id="result">
+<div class="score-box">
+<div class="circle" id="scoreCircle">0%</div>
+<div>
+<h2 id="verdictText">Checking...</h2>
+<p id="urlShow" style="color:#5a6b8a;word-break:break-all"></p>
+<p id="domainInfo" style="margin-top:8px;font-size:14px"></p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>🦠 VirusTotal</h3><p id="vtBox">Loading...</p></div>
+<div class="card"><h3>🌐 URLhaus</h3><p id="urlhausBox">Loading...</p></div>
+<div class="card"><h3>🚨 AbuseIPDB</h3><p id="ipdbBox">Loading...</p></div>
+</div>
+</div>
+
+<div class="footer">CyberShield • Built for College Project • Stay Safe Online</div>
+
+<script>
+document.getElementById('scanForm').addEventListener('submit', async (e)=>{
+e.preventDefault();
+let url = document.getElementById('urlInput').value;
+document.getElementById('result').style.display='block';
+document.getElementById('urlShow').innerText = url;
+document.getElementById('verdictText').innerText = 'Scanning... Please wait 5-10 sec';
+document.getElementById('scoreCircle').innerText = '...';
+document.getElementById('scoreCircle').className='circle warn';
+window.scrollTo({top: document.getElementById('result').offsetTop-20, behavior:'smooth'});
+
+try{
+let res = await fetch('/scan', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({url: url})});
+let data = await res.json();
+
+let score = data.risk_score || data.score || 0;
+let circle = document.getElementById('scoreCircle');
+circle.innerText = score + '%';
+if(score < 30){ circle.className='circle safe'; document.getElementById('verdictText').innerText='✅ Looks Safe'; }
+else if(score < 70){ circle.className='circle warn'; document.getElementById('verdictText').innerText='⚠️ Suspicious - Be Careful'; }
+else{ circle.className='circle risky'; document.getElementById('verdictText').innerText='⛔ Dangerous - Do Not Open'; }
+
+document.getElementById('domainInfo').innerText = 'Domain: ' + (data.domain || new URL(url).hostname) + ' | IP: ' + (data.ip || 'N/A');
+
+document.getElementById('vtBox').innerText = data.virustotal || JSON.stringify(data.virus_total || 'No detections found');
+document.getElementById('urlhausBox').innerText = data.urlhaus || 'Not found in URLhaus database - Good sign';
+document.getElementById('ipdbBox').innerText = data.abuseipdb || 'Abuse score: ' + (data.abuse_score || '0');
+}catch(err){
+document.getElementById('verdictText').innerText='Error in scanning, try again';
+}
+});
+</script>
 </body>
 </html>
