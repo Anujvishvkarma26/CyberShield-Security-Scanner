@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request ,jsonify
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -63,6 +63,30 @@ def home():
         history=scan_history
     )
 
+@app.route("/scan", methods=["POST"])
+def scan_api():
+    data = request.get_json(force=True, silent=True) or {}
+    website = (data.get("url") or "").strip()
+    if not website:
+        return jsonify({"risk_score": 0, "error": "No URL"}), 400
 
+    scan_url = website
+    if not scan_url.startswith(("http://", "https://")):
+        scan_url = "https://" + scan_url
+
+    result = analyze_url(scan_url)
+    result["ssl_check"] = check_ssl(scan_url)
+    result["threat_check"] = check_threat_database(scan_url)
+    result["virustotal"] = check_virustotal(scan_url)
+
+    return jsonify({
+        "risk_score": result.get("risk_score", 0),
+        "domain": website,
+        "ip": "N/A",
+        "virustotal": str(result.get("virustotal", "No detections")),
+        "urlhaus": str(result.get("threat_check", "Not found - Good sign")),
+        "abuseipdb": str(result.get("ssl_check", "SSL Check Done")),
+        "abuse_score": 0
+    })
 if __name__ == "__main__":
     app.run(debug=True)
